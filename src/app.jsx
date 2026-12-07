@@ -355,7 +355,7 @@ function Home({ lectures, cfg, jobs, loading, onNew, onSettings }) {
       <header className="appbar">
         <div className="wrap flex items-center gap-3 py-3">
           <div className="flex-1">
-            <div className="text-[13px] opacity-80">KNU Transcription &amp; Summary</div>
+            <div className="text-[13px] opacity-80">KNU Transcription &amp; Summary <span style={{ fontVariantNumeric: "tabular-nums" }} title="앱을 마지막으로 고친 때(한국 시간 월일시)">· ver. {BUILD_VER}</span></div>
             <h1 className="text-[26px] font-bold leading-tight m-0">KNUTS</h1>
           </div>
           <button className="btn bar-btn" onClick={onSettings}>설정</button>

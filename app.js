@@ -1,6 +1,7 @@
 /* 빌드 결과물 — src/를 고친 뒤 node build.js */
 "use strict";
 (function () {
+    const BUILD_VER = "120721";
     const LECTURE = {
         course: "감염내과학 · 2강",
         title: "지역사회획득 폐렴(CAP): 원인균 · 중증도 평가 · 경험적 항생제",
@@ -605,7 +606,11 @@ ${transcriptText(lec)}`, { maxTokens: 8000 });
             React.createElement("header", { className: "appbar" },
                 React.createElement("div", { className: "wrap flex items-center gap-3 py-3" },
                     React.createElement("div", { className: "flex-1" },
-                        React.createElement("div", { className: "text-[13px] opacity-80" }, "KNU Transcription & Summary"),
+                        React.createElement("div", { className: "text-[13px] opacity-80" },
+                            "KNU Transcription & Summary ",
+                            React.createElement("span", { style: { fontVariantNumeric: "tabular-nums" }, title: "\uC571\uC744 \uB9C8\uC9C0\uB9C9\uC73C\uB85C \uACE0\uCE5C \uB54C(\uD55C\uAD6D \uC2DC\uAC04 \uC6D4\uC77C\uC2DC)" },
+                                "\u00B7 ver. ",
+                                BUILD_VER)),
                         React.createElement("h1", { className: "text-[26px] font-bold leading-tight m-0" }, "KNUTS")),
                     React.createElement("button", { className: "btn bar-btn", onClick: onSettings }, "\uC124\uC815"))),
             React.createElement("main", { className: "wrap py-6" },
