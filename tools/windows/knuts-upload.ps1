@@ -1,5 +1,5 @@
 ﻿# KNUTS 전사본 GitHub 올리기
-# 이 폴더에 만들어진 전사본(.srt)을 Classification-of-Past-Exam 저장소의
+# 이 폴더에 만들어진 전사본(.srt)을 med1-data 저장소의
 # "올리기/전사본" 으로 올립니다. 처음 실행하면 git 설치와 저장소 연결까지 알아서 합니다.
 # 다른 폴더의 전사본도 올리려면 그 폴더를 이 파일 위에 끌어다 놓으세요.
 
@@ -9,7 +9,7 @@ $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $here    = $PSScriptRoot
 $repoDir = Join-Path $here "전사본저장소"
-$url     = "https://github.com/seohoe1031/Classification-of-Past-Exam.git"
+$url     = "https://github.com/seohoe1031/med1-data.git"
 $skip    = @("전사본저장소", "입력", "Faster-Whisper-XXL", "ffmpeg")
 $mine    = Join-Path $here "전사본"
 $pushed  = $false
@@ -117,7 +117,7 @@ if ($copied -eq 0) {
     Write-Host ("  올리기 완료 — 전사본 " + $copied + "개") -ForegroundColor Green
     Write-Host ""
     Write-Host "  다음: 앱의 '인체감염학' 화면에서 「내 Claude로 전사본 정리」를 누르세요."
-    Write-Host "  https://github.com/seohoe1031/Classification-of-Past-Exam/tree/main/%EC%98%AC%EB%A6%AC%EA%B8%B0/%EC%A0%84%EC%82%AC%EB%B3%B8"
+    Write-Host "  https://github.com/seohoe1031/med1-data/tree/main/%EC%98%AC%EB%A6%AC%EA%B8%B0/%EC%A0%84%EC%82%AC%EB%B3%B8"
   } else {
     Write-Host ("  올리기 실패 — " + $out) -ForegroundColor Yellow
     Write-Host "  인터넷이나 GitHub 로그인을 확인하고 다시 실행해 주세요. 복사해 둔 파일은 그대로 있어요."
@@ -161,7 +161,7 @@ try {
         Write-Host "  로그인이 안 돼서 음성 올리기를 건너뜁니다." -ForegroundColor Yellow
       } else {
         $full = (& git -C "$repoDir" remote get-url origin) -replace '\.git$', '' -replace '^.*github\.com[:/]', ''
-        if (-not $full) { $full = "seohoe1031/Classification-of-Past-Exam" }
+        if (-not $full) { $full = "seohoe1031/med1-data" }
         & gh release view $TAG --repo $full 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 0) {
           & gh release create $TAG --repo $full --title "강의 음성" --notes "강의 녹음을 전사용으로 줄인 MP3(모노 16kHz). 파일 이름은 날짜_순번입니다." 2>&1 | Out-Null
